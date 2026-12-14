@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIMATE | My Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#168cff;--cyan:#43caff;--gold:#e9c477;--muted:#91a8c5}
+body{
+ font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at 50% -20%,#153c68 0%,#08172d 48%,#050e1d 100%);
+ color:#fff;min-height:100vh;padding-bottom:85px
+}
+header{
+ height:76px;padding:0 6%;display:flex;align-items:center;
+ justify-content:space-between;background:#081629dd;
+ border-bottom:1px solid #244568;position:sticky;top:0;z-index:10;
+ backdrop-filter:blur(15px)
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:#55c6ff}
+.logo span{color:var(--gold)}
+.header-right{display:flex;align-items:center;gap:18px;color:#a9bfd9;font-size:13px}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(135deg,#147bd2,#4ccaff);font-weight:bold}
+.container{max-width:1180px;margin:25px auto;padding:0 20px}
+.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.welcome h1{font-size:29px;letter-spacing:-.5px;margin-bottom:9px}
+.welcome p{color:var(--muted);font-size:14px}
+.badge{padding:10px 16px;border-radius:30px;border:1px solid #826c42;
+ background:#302b20;color:#f1d28e;font-size:12px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#6bbfff;font-weight:bold}
+.section-title{font-size:18px;margin:20px 0 12px}
+.wallet-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.wallet{
+ min-height:145px;padding:19px 21px;border-radius:15px;position:relative;overflow:hidden;
+ box-shadow:0 12px 38px #0004
+}
+.wallet:after{content:"";position:absolute;width:190px;height:190px;
+ border:1px solid #ffffff19;border-radius:50%;right:-65px;top:-80px;
+ box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}
+.wallet.deposit{
+ background:linear-gradient(120deg,#07559c,#087ec7 60%,#164c83);
+ border:1px solid #399de0
+}
+.wallet.withdraw{
+ background:linear-gradient(120deg,#493a22,#8b6a35 65%,#4c3a22);
+ border:1px solid #c5a35f
+}
+.wallet-label{font-size:10px;letter-spacing:1.2px;color:#e0efff}
+.wallet-icon{float:right;font-size:23px}
+.balance{font-size:26px;font-weight:800;margin:17px 0 7px;letter-spacing:-.5px}
+.wallet-note{font-size:10px;color:#d0e6f7}
+.wallet.withdraw .wallet-note{color:#f4dfb5}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:19px}
+.action{
+ display:flex;justify-content:center;align-items:center;gap:9px;
+ padding:12px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:bold
+}
+.action.deposit-btn{background:linear-gradient(100deg,#0879d1,#37b9ff);color:white;
+ box-shadow:0 5px 20px #0789e54d}
+.action.withdraw-btn{background:#152c46;border:1px solid #45617d;color:#e7f3ff}
+.overview{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat{
+ padding:15px;border-radius:12px;background:linear-gradient(145deg,#102641,#0a192d);
+ border:1px solid #203e5f
+}
+.stat-icon{font-size:21px;margin-bottom:17px}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-value{font-size:18px;font-weight:bold;margin-top:8px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.quick{
+ padding:15px;border-radius:12px;text-decoration:none;color:white;
+ background:linear-gradient(145deg,#112943,#0a192c);
+ border:1px solid #203e5f;transition:.2s
+}
+.quick:hover{border-color:#36aaff;transform:translateY(-3px);
+ box-shadow:0 8px 25px #168cff20}
+.quick-icon{font-size:19px;margin-bottom:9px}
+.quick strong{display:block;font-size:14px;margin-bottom:7px}
+.quick small{font-size:11px;color:var(--muted)}
+.activity{
+ padding:15px;border-radius:13px;background:#0c1e33;
+ border:1px solid #203b59
+}
+.empty{text-align:center;padding:25px 10px;color:#829bb8;font-size:13px;line-height:2}
+.empty-icon{font-size:30px;margin-bottom:8px}
+.notice{
+ margin-top:22px;padding:17px;border-radius:12px;
+ background:#102641;border:1px solid #25496d;color:#a8c7e5;
+ font-size:12px;line-height:1.8
+}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;height:72px;
+ background:#081629f5;border-top:1px solid #24415f;
+ display:flex;justify-content:space-around;align-items:center;
+ backdrop-filter:blur(15px);z-index:20
+}
+.bottom-nav a{color:#91a8c5;text-decoration:none;text-align:center;font-size:10px}
+.bottom-nav a.active{color:#51c5ff}
+.bottom-nav span{display:block;font-size:19px;margin-bottom:5px}
+footer{text-align:center;color:#607995;padding:35px 15px;font-size:11px}
+@media(max-width:650px){
+ header{height:66px;padding:0 18px}
+ .logo{font-size:22px}
+ .container{margin:27px auto;padding:0 15px}
+ .welcome{align-items:flex-start;gap:10px}
+ .welcome h1{font-size:22px}
+ .badge{font-size:10px;padding:8px 10px;white-space:nowrap}
+ .wallet-grid{grid-template-columns:1fr;gap:13px}
+ .wallet{min-height:130px;padding:17px}
+ .balance{font-size:24px;margin:13px 0 6px}
+ .overview{grid-template-columns:1fr 1fr;gap:10px}
+ .stat{padding:13px}
+ .stat-value{font-size:19px}
+ .quick-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .quick{padding:13px 11px}
+ .quick strong{font-size:12px}
+ .actions{gap:10px}
+ .action{font-size:12px;padding:15px 8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">VIM<span>ATE</span></div>
+  <div style="font-size:10px;letter-spacing:2px;color:#8daac5;margin-top:4px">
+   YOUR FINANCIAL SPACE
+  </div>
+ </div>
+ <div class="header-right">
+  <span>My Account</span>
+  <div class="avatar">V</div>
+ </div>
+</header>
+
+<main class="container">
+
+ <section class="welcome">
+  <div>
+   
+   <h1>Welcome to VIMATE 👋</h1>
+   <p>Manage your wallet and explore your account.</p>
+  </div>
+  
+ </section>
+
+ <div class="eyebrow">WALLET OVERVIEW</div>
+ <h2 class="section-title">Your Balances</h2>
+
+ <section class="wallet-grid">
+  <div class="wallet deposit">
+   <span class="wallet-icon">💳</span>
+   <div class="wallet-label">DEPOSIT BALANCE</div>
+   <div class="balance">₦{{ "{:,.2f}".format(deposit_balance) }}</div>
+   <div class="wallet-note">Confirmed funds in your wallet</div>
+  </div>
+
+  <div class="wallet withdraw">
+   <span class="wallet-icon">💰</span>
+   <div class="wallet-label">WITHDRAWAL BALANCE</div>
+   <div class="balance">₦{{ "{:,.2f}".format(withdrawal_balance) }}</div>
+   <div class="wallet-note">Funds eligible for withdrawal</div>
+  </div>
+ </section>
+
+ <section class="actions">
+  <a href="/deposit" class="action deposit-btn">＋ Deposit Funds</a>
+  <a href="/withdraw" class="action withdraw-btn">↗ Withdraw Funds</a>
+ </section>
+
+ <div class="eyebrow" style="margin-top:35px">YOUR ACCOUNT</div>
+ <h2 class="section-title">Financial Overview</h2>
+
+ <section class="overview">
+  <div class="stat">
+   <div class="stat-icon">📈</div>
+   <div class="stat-label">Total Investment</div>
+   <div class="stat-value">₦{{ "{:,.2f}".format(total_investment|default(0)|float) }}</div>
+  </div>
+  <div class="stat">
+   <div class="stat-icon">💎</div>
+   <div class="stat-label">Total Earnings</div>
+   <div class="stat-value">₦{{ "{:,.2f}".format(total_earnings|default(0)|float) }}</div>
+  </div>
+ </section>
+
+ <div class="eyebrow" style="margin-top:35px">EXPLORE VIMATE</div>
+ <h2 class="section-title">Quick Access</h2>
+
+ <section class="quick-grid">
+  <a href="/plans" class="quick">
+   <div class="quick-icon">📊</div>
+   <strong>Investment Plans</strong>
+   <small>Explore available plans</small>
+  </a>
+  <a href="/my-investments" class="quick">
+   <div class="quick-icon">💼</div>
+   <strong>My Investment</strong>
+   <small>Track your investments</small>
+  </a>
+  <a href="/transactions" class="quick">
+   <div class="quick-icon">📜</div>
+   <strong>Transactions</strong>
+   <small>View account activity</small>
+  </a>
+  <a href="/referrals" class="quick">
+   <div class="quick-icon">👥</div>
+   <strong>Referrals</strong>
+   <small>Your referral activity</small>
+  </a>
+ </section>
+
+ <h2 class="section-title">Recent Activity</h2>
+ <section class="activity">
+  <div class="empty">
+   <div class="empty-icon">📭</div>
+   No transactions yet.<br>
+   Your account activity will appear here.
+  </div>
+ </section>
+
+ <div class="notice">
+  <strong>🔐 Account security</strong><br>
+  Your wallet balances will reflect verified transactions.
+  Withdrawable funds will be calculated from eligible, settled
+  transactions and applicable investment terms.
+ </div>
+
+</main>
+
+
+<footer>© 2026 VIMATE. All rights reserved.</footer>
+</body>
+</html>

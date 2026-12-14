@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIMATE Referrals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081426;color:#fff;font-family:Arial,sans-serif;padding:22px}
+.container{max-width:650px;margin:auto}
+a{color:#65caff;text-decoration:none}
+.card{background:#12243d;border:1px solid #254363;border-radius:16px;padding:20px;margin:16px 0}
+h1{font-size:25px}
+.label{color:#9db5ce;font-size:13px}
+.amount{font-size:27px;font-weight:bold;margin-top:10px;color:#53e2b1}
+.code{font-size:23px;font-weight:bold;letter-spacing:2px;margin:12px 0}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #426080;background:#081426;color:white}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:#168fe0;color:white;font-weight:bold;margin-top:12px}
+.item{padding:13px 0;border-bottom:1px solid #29415c}
+.muted{color:#a6b8ce;font-size:13px}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="/dashboard">← Back to dashboard</a>
+<h1>👥 Refer & Earn</h1>
+<p class="muted">Invite friends and earn 10% when they activate an investment plan.</p>
+
+<div class="card">
+<div class="label">YOUR REFERRAL CODE</div>
+<div class="code">{{ referral_code }}</div>
+<div class="label">YOUR PERSONAL REFERRAL LINK</div>
+<input id="refLink" value="{{ referral_link }}" readonly>
+<button onclick="copyLink()">COPY REFERRAL LINK</button>
+</div>
+
+<div class="card">
+<div class="label">TOTAL PEOPLE REFERRED</div>
+<div class="amount">{{ total_referrals }}</div>
+</div>
+
+<div class="card">
+<div class="label">TOTAL REFERRAL COMMISSION EARNED</div>
+<div class="amount">₦{{ "{:,.2f}".format(total_earned|float) }}</div>
+<p class="muted">Commission is credited to your withdrawal balance after a referred member successfully activates a plan.</p>
+</div>
+
+<div class="card">
+<h3>Commission History</h3>
+{% if history %}
+{% for item in history %}
+<div class="item">
+<strong>{{ item.username }}</strong>
+<div class="muted">{{ item.created_at }}</div>
+<div class="amount">+₦{{ "{:,.2f}".format(item.commission_amount|float) }}</div>
+</div>
+{% endfor %}
+{% else %}
+<p class="muted">No referral commissions yet. Share your link to get started.</p>
+{% endif %}
+</div>
+</div>
+<script>
+function copyLink(){
+ const field=document.getElementById("refLink");
+ field.select();
+ field.setSelectionRange(0,99999);
+ if(navigator.clipboard && window.isSecureContext){
+   navigator.clipboard.writeText(field.value).then(()=>alert("Referral link copied!"));
+ }else{
+   document.execCommand("copy");
+   alert("Referral link copied!");
+ }
+}
+</script>
+</body>
+</html>

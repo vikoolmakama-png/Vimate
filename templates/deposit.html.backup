@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deposit Funds | VIMATE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#071326;color:#f4f7ff;font-family:Arial,sans-serif;padding:24px 14px}
+.wrap{max-width:480px;margin:30px auto}.back{color:#9fc4ff;text-decoration:none}.card{margin-top:18px;padding:25px;background:#10213d;border:1px solid #24436d;border-radius:20px;box-shadow:0 12px 35px #0005}
+h1{font-size:25px;margin:8px 0}.muted{color:#aabbd4;line-height:1.5}.steps{display:flex;gap:8px;margin:20px 0}.dot{height:5px;flex:1;background:#31445f;border-radius:8px}.dot.active{background:#42a5ff}
+label{display:block;margin:18px 0 8px;color:#c8d8ef;font-size:14px}input{width:100%;padding:15px;border-radius:11px;border:1px solid #385578;background:#08172c;color:white;font-size:16px;outline:none}
+button,.btn{display:block;width:100%;border:0;border-radius:11px;padding:15px;margin-top:18px;background:linear-gradient(100deg,#168bff,#4a68ff);color:white;font-weight:bold;font-size:16px;text-align:center;text-decoration:none;cursor:pointer}
+.notice{padding:13px;background:#172f50;border-radius:12px;margin-top:16px;line-height:1.6}.bank{font-size:21px;font-weight:bold;letter-spacing:1px;color:#fff}.error{padding:12px;background:#51212b;color:#ffd9df;border-radius:10px;margin:12px 0}.success{font-size:18px;color:#80efb0}.copy{background:#213b5e;padding:13px;border-radius:10px;margin-top:10px}
+</style>
+</head>
+<body><main class="wrap">
+<a class="back" href="/dashboard">← Back to dashboard</a>
+<section class="card">
+<div style="color:#71b8ff;font-weight:bold;letter-spacing:2px">VIMATE</div>
+<h1>Deposit Funds</h1>
+<p class="muted">Submit your bank transfer details for verification.</p>
+<div class="steps"><span class="dot {{ 'active' if step >= 1 }}"></span><span class="dot {{ 'active' if step >= 2 }}"></span><span class="dot {{ 'active' if step >= 3 }}"></span></div>
+{% if message %}<div class="error">{{ message }}</div>{% endif %}
+
+{% if step == 1 %}
+<h3>Step 1 of 3 — Enter amount</h3>
+<p class="muted">Minimum deposit: <b>₦{{ "{:,.2f}".format(minimum) }}</b></p>
+<form method="post">
+<input type="hidden" name="step" value="amount">
+<label>Amount to deposit (₦)</label>
+<input type="number" name="amount" min="{{ minimum }}" step="0.01" placeholder="Enter amount" required>
+<button type="submit">Continue to payment details</button>
+</form>
+
+{% elif step == 2 %}
+<h3>Step 2 of 3 — Make payment</h3>
+<p class="muted">Transfer the exact amount below. Then enter the sender name used for the transfer.</p>
+<div class="notice">Deposit amount<div class="bank">₦{{ "{:,.2f}".format(amount) }}</div></div>
+<div class="notice">Bank: <b>Moniepoint</b><br>Account name: <b>Blessing</b><br>Account number:<div class="bank" id="acct">7061245873</div><button type="button" onclick="navigator.clipboard.writeText('7061245873')">Copy account number</button></div>
+<form method="post">
+<input type="hidden" name="step" value="confirm">
+<label>Sender name (name used for the transfer)</label>
+<input type="text" name="sender_name" maxlength="120" placeholder="Enter sender's name" required>
+<button type="submit">I HAVE PAID — SUBMIT FOR REVIEW</button>
+</form>
+<p class="muted">Your wallet will not be credited until an administrator verifies the transfer.</p>
+
+{% else %}
+<h3 class="success">Deposit request submitted</h3>
+<p>Your request #{{ request_id }} for <b>₦{{ "{:,.2f}".format(amount) }}</b> has been recorded as <b>PENDING</b>.</p>
+<div class="notice">An administrator must verify the actual bank transfer before any wallet balance is credited.</div>
+<a class="btn" href="/dashboard">Return to dashboard</a>
+{% endif %}
+</section></main></body></html>

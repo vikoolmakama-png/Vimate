@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Details | VIMATE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:25px 16px;background:#071426;color:#edf6ff;font-family:Arial}
+.container{max-width:440px;margin:35px auto}
+a{color:#69bdff;text-decoration:none}
+.card{margin-top:25px;padding:25px;background:linear-gradient(145deg,#102944,#0a192d);border:1px solid #254768;border-radius:18px}
+h2{margin-top:0}
+p{color:#a9bfd4;font-size:13px}
+label{display:block;margin:19px 0 8px;font-size:13px}
+input{width:100%;padding:15px;border:1px solid #345575;border-radius:10px;background:#07182b;color:white;font-size:15px}
+button{width:100%;margin-top:22px;padding:15px;border:0;border-radius:10px;background:linear-gradient(100deg,#0879d1,#37b9ff);color:white;font-weight:bold}
+.amount{padding:15px;background:#142f49;border-radius:10px;color:#65c2ff;font-weight:bold}
+.notice{line-height:1.6;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="/withdraw">← Back</a>
+<div class="card">
+<h2>🏦 Bank Details</h2>
+<p>Enter the bank account details where you want to receive your withdrawal.</p>
+{% if message %}
+<div style="margin:15px 0;padding:12px;border-radius:10px;background:#552020;color:#ffdada;line-height:1.5">
+{{ message }}
+</div>
+{% endif %}
+<div class="amount">Withdrawal amount: ₦{{ "{:,.2f}".format(amount) }}</div>
+
+<form method="POST">
+<label>Bank Name</label>
+<input name="bank_name" placeholder="Enter bank name" required>
+
+<label>Account Number</label>
+<input name="account_number" type="text" inputmode="numeric"
+pattern="[0-9]{10}" maxlength="10"
+placeholder="10-digit account number" required>
+
+<label>Account Name</label>
+<input name="account_name" placeholder="Enter account name" required>
+
+<button type="submit">SUBMIT WITHDRAWAL DETAILS</button>
+</form>
+
+<p class="notice">Your withdrawal will be deducted from your withdrawal balance and submitted to the admin for approval.</p>
+</div>
+</div>
+</body>
+</html>

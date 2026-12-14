@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIMATE | My Investments</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:radial-gradient(ellipse at top,#123c70,#071426 60%,#050d19);color:#fff;min-height:100vh;padding:20px 14px}
+header{max-width:850px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 0 22px}
+.logo{font-size:23px;font-weight:900;color:#50c5ff;letter-spacing:2px}
+a{color:#8edcff;text-decoration:none}
+.container{max-width:850px;margin:15px auto}
+h1{font-size:26px;margin-bottom:8px}
+.sub{color:#9bb3d0;font-size:13px;margin-bottom:22px}
+.wallet,.card{background:#102943;border:1px solid #315778;border-radius:14px;padding:18px;margin-bottom:15px}
+.wallet span{color:#9bb3d0;font-size:12px}
+.wallet strong{display:block;font-size:25px;color:#55d2ff;margin-top:8px}
+.card h2{font-size:19px;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#ffffff0b;border-radius:9px;padding:11px}
+.item small{display:block;color:#9bb3d0;font-size:10px;margin-bottom:6px}
+.item strong{font-size:14px}
+.status{display:inline-block;margin-top:13px;padding:6px 10px;border-radius:20px;background:#174d3d;color:#8bffc8;font-size:11px}
+button{width:100%;margin-top:15px;padding:13px;border:0;border-radius:9px;background:linear-gradient(100deg,#0879d1,#37bdff);color:white;font-weight:bold}
+button:disabled{background:#46586b;color:#bdc8d4}
+.empty{text-align:center;color:#9bb3d0;padding:35px 15px}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">VIMATE</div>
+ <a href="/dashboard">← Dashboard</a>
+</header>
+<main class="container">
+ <h1>💼 My Investments</h1>
+ <p class="sub">Track your active plans and daily claims.</p>
+
+ <section class="wallet">
+  <span>WITHDRAWAL BALANCE</span>
+  <strong>₦{{ "{:,.2f}".format(withdrawal_balance|float) }}</strong>
+ </section>
+
+ {% if investments %}
+  {% for inv in investments %}
+  <article class="card">
+   <h2>{{ inv.plan }}</h2>
+   <div class="grid">
+    <div class="item"><small>INVESTED</small><strong>₦{{ "{:,.2f}".format(inv.amount|float) }}</strong></div>
+    <div class="item"><small>DAILY ADVERTISED RETURN</small><strong>₦{{ "{:,.2f}".format(inv.daily_return|float) }}</strong></div>
+    <div class="item"><small>CLAIMED SO FAR</small><strong>₦{{ "{:,.2f}".format(inv.claimed_total|float) }}</strong></div>
+    <div class="item"><small>ADVERTISED TOTAL</small><strong>₦{{ "{:,.2f}".format(inv.total_return|float) }}</strong></div>
+    <div class="item"><small>DURATION</small><strong>{{ inv.duration_days }} days</strong></div>
+    <div class="item"><small>ACTIVATED</small><strong>{{ inv.created_at.strftime("%d %b %Y") }}</strong></div>
+   </div>
+   <span class="status">{{ inv.status }}</span>
+   {% if inv.status == "ACTIVE" %}
+    {% if not inv.can_claim %}
+     <button disabled>Next claim available after 24 hours</button>
+    {% else %}
+     <form method="POST" action="/claim-return/{{ inv.id }}">
+      <button type="submit">CLAIM DAILY RETURN</button>
+     </form>
+    {% endif %}
+   {% else %}
+    <button disabled>Investment completed</button>
+   {% endif %}
+  </article>
+  {% endfor %}
+ {% else %}
+  <section class="card empty">
+   <h2>No investments yet</h2>
+   Activate a plan to see it here.
+   <p style="margin-top:18px"><a href="/plans">Explore investment plans →</a></p>
+  </section>
+ {% endif %}
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withdraw Funds | VIMATE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#edf6ff;font-family:Arial,sans-serif;padding:25px 16px}
+.container{max-width:440px;margin:35px auto}
+.back{color:#69bdff;text-decoration:none;font-size:14px}
+.card{margin-top:25px;padding:25px;background:linear-gradient(145deg,#102944,#0a192d);border:1px solid #254768;border-radius:18px;box-shadow:0 12px 35px #0005}
+h1{font-size:25px;margin:0 0 8px}
+.sub{color:#a9bfd4;font-size:13px;line-height:1.6}
+.minimum{margin:22px 0;padding:17px;background:#142f49;border:1px solid #32618a;border-radius:12px}
+.minimum small{color:#a9c9e6}
+.minimum strong{display:block;font-size:27px;margin-top:7px;color:#65c2ff}
+label{display:block;margin:20px 0 8px;font-size:13px}
+input{width:100%;padding:15px;border:1px solid #345575;border-radius:10px;background:#07182b;color:white;font-size:16px;outline:none}
+button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:10px;background:linear-gradient(100deg,#0879d1,#37b9ff);color:white;font-weight:bold;font-size:14px}
+.message{padding:13px;background:#352b1b;border:1px solid #98763c;border-radius:10px;color:#ffe0a0;font-size:13px;line-height:1.5;margin-top:18px}
+.notice{font-size:12px;line-height:1.6;color:#a9bfd4;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<a class="back" href="/dashboard">← Back to Dashboard</a>
+<div class="card">
+<h1>Withdraw Funds 💰</h1>
+<p class="sub">Enter the amount you would like to withdraw.</p>
+<div class="minimum">
+<small>MINIMUM WITHDRAWAL</small>
+<strong>₦2,000</strong>
+</div>
+<form method="POST">
+<label for="amount">Withdrawal Amount (₦)</label>
+<input id="amount" name="amount" type="number" min="2000" step="1" placeholder="Enter amount (minimum 2000)" required>
+<button type="submit">CONTINUE</button>
+</form>
+{% if message %}
+<div class="message">{{ message }}</div>
+{% endif %}
+<p class="notice">Withdrawal processing is not yet active. Submitting this form does not transfer money or create a withdrawal request.</p>
+</div>
+</div>
+</body>
+</html>

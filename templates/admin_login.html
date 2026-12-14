@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIMATE Admin Login</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071326;color:white;font-family:Arial;display:grid;place-items:center;min-height:100vh;padding:20px}
+.box{width:100%;max-width:390px;background:#102440;padding:30px;border-radius:20px;border:1px solid #245b91;box-shadow:0 0 30px #087bff30}
+h1{color:#53baff;text-align:center;margin-bottom:8px}
+p{text-align:center;color:#9bb4d0}
+input{width:100%;padding:15px;margin:10px 0;border-radius:10px;border:1px solid #345475;background:#07182e;color:white}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:linear-gradient(100deg,#087bff,#00c5ff);color:white;font-weight:bold;font-size:16px;margin-top:12px}
+.error{color:#ff7777;text-align:center}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>VIMATE</h1>
+<p>Administrator Login</p>
+{% if message %}<div class="error">{{ message }}</div>{% endif %}
+<form method="POST">
+<input type="email" name="email" placeholder="Admin email" required>
+<input type="password" name="password" placeholder="Admin password" required>
+<button type="submit">Secure Login</button>
+</form>
+</div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions | VIMATE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px 14px 45px;
+ background:radial-gradient(circle at 10% 0%,#173d70,transparent 38%),
+ linear-gradient(145deg,#050d1d,#0b1930);
+ color:white;font-family:Arial,sans-serif
+}
+.wrap{max-width:760px;margin:20px auto}
+.back{color:#9bcaff;text-decoration:none;font-size:14px}
+.card{
+ margin-top:20px;padding:23px;border-radius:22px;
+ background:linear-gradient(145deg,#142744,#0d1930);
+ border:1px solid #29476c;box-shadow:0 15px 45px #0006
+}
+.brand{color:#58c4ff;font-weight:900;letter-spacing:3px}
+h1{font-size:26px;margin:15px 0 8px}
+.muted{color:#9db1cd;font-size:13px;line-height:1.7}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}
+.filter{
+ padding:9px 14px;border-radius:20px;background:#172e4c;
+ border:1px solid #315174;color:#c9dcf5;font-size:12px;
+ cursor:pointer
+}
+.filter.active{background:#176fc1;color:white;border-color:#4baaff}
+.item{
+ padding:16px;margin-top:12px;border-radius:14px;
+ background:#0b1b30;border:1px solid #263f5d
+}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.type{font-weight:bold;font-size:14px}
+.amount{font-size:18px;font-weight:900;margin:12px 0}
+.meta{font-size:11px;color:#91a8c5;line-height:1.8}
+.status{
+ display:inline-block;padding:6px 10px;border-radius:20px;
+ font-size:10px;font-weight:bold;background:#493b20;color:#ffdb8b
+}
+.status.approved{background:#124b39;color:#7bf0b5}
+.status.rejected{background:#542632;color:#ffacba}
+.empty{text-align:center;padding:38px 12px;color:#92a8c4}
+.empty-icon{font-size:38px;margin-bottom:12px}
+.bottom{
+ display:block;text-align:center;margin-top:20px;padding:14px;
+ border-radius:12px;text-decoration:none;color:white;
+ font-weight:bold;background:linear-gradient(100deg,#168cff,#695cff)
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="/dashboard">← Back to dashboard</a>
+
+<section class="card">
+<div class="brand">VIMATE</div>
+<h1>Transaction History</h1>
+<p class="muted">View your recorded deposit and withdrawal requests, including their latest saved status.</p>
+
+<div class="filters">
+<button class="filter active" onclick="filterItems('all',this)">All</button>
+<button class="filter" onclick="filterItems('Deposit',this)">Deposits</button>
+<button class="filter" onclick="filterItems('Withdrawal',this)">Withdrawals</button>
+<button class="filter" onclick="filterItems('Daily Claim',this)">Daily Claims</button>
+</div>
+
+<div id="history">
+{% if history %}
+    {% for item in history %}
+    <article class="item" data-type="{{ item.type }}">
+        <div class="top">
+            <div class="type">
+                {% if item.type == "Deposit" %}💳{% else %}↗{% endif %}
+                {{ item.type }}
+            </div>
+            <span class="status {{ item.status|lower }}">{{ item.status }}</span>
+        </div>
+        <div class="amount">₦{{ "{:,.2f}".format(item.amount|float) }}</div>
+        <div class="meta">
+            Reference: {{ item.reference }}<br>
+            {{ item.details }}<br>
+            Date: {{ item.date.strftime("%d %b %Y, %I:%M %p") if item.date else "Date unavailable" }}
+        </div>
+    </article>
+    {% endfor %}
+{% else %}
+    <div class="empty">
+        <div class="empty-icon">📭</div>
+        <strong>No transactions recorded yet</strong>
+        <p class="muted">Your submitted deposit and withdrawal requests will appear here.</p>
+    </div>
+{% endif %}
+</div>
+
+<p class="muted" style="margin-top:20px">
+Daily claims and referral rewards will appear here once those features are connected to saved database records.
+</p>
+
+<a class="bottom" href="/dashboard">RETURN TO DASHBOARD</a>
+</section>
+</main>
+
+<script>
+function filterItems(type,button){
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ document.querySelectorAll(".item").forEach(item=>{
+  item.style.display=(type==="all"||item.dataset.type===type)?"block":"none";
+ });
+}
+</script>
+</body>
+</html>

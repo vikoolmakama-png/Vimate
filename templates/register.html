@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | VIMATE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:radial-gradient(circle at top,#103d78,#030a19 65%);
+color:white;min-height:100vh;
+display:flex;align-items:center;justify-content:center;
+padding:25px;
+}
+.container{width:100%;max-width:460px}
+.logo{text-align:center;font-size:32px;font-weight:900;
+letter-spacing:3px;margin-bottom:12px;
+text-shadow:0 0 20px #168cff}
+.logo span{color:#39bdff}
+.subtitle{text-align:center;color:#a8bddb;
+font-size:13px;margin-bottom:30px}
+.card{
+background:rgba(10,25,51,.92);
+border:1px solid rgba(44,155,255,.4);
+border-radius:20px;padding:35px 28px;
+box-shadow:0 0 45px rgba(0,115,255,.16);
+}
+h2{text-align:center;font-size:25px;margin-bottom:10px}
+.desc{text-align:center;color:#91a9ca;
+font-size:12px;margin-bottom:28px}
+label{display:block;font-size:12px;
+color:#c7d9f2;margin-bottom:9px;font-weight:600}
+.field{margin-bottom:19px}
+input{
+width:100%;padding:15px;
+border:1px solid #203e67;
+border-radius:9px;background:#07152d;
+color:white;outline:none;font-size:14px;
+}
+input:focus{border-color:#20aaff;
+box-shadow:0 0 12px rgba(32,170,255,.2)}
+button{
+width:100%;padding:16px;border:0;
+border-radius:9px;
+background:linear-gradient(100deg,#087cff,#27caff);
+color:white;font-size:14px;font-weight:800;
+cursor:pointer;margin-top:10px;
+box-shadow:0 0 22px rgba(0,130,255,.3);
+}
+button:hover{filter:brightness(1.15)}
+.terms{font-size:11px;color:#91a6c4;
+line-height:1.8;margin:15px 0}
+.terms a,.bottom a{color:#35c4ff;text-decoration:none}
+.bottom{text-align:center;margin-top:23px;
+font-size:13px;color:#9db2d0}
+.back{text-align:center;margin-top:22px;
+font-size:12px;color:#8fa8c9}
+.back a{color:#36bdff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">V<span>IMATE</span></div>
+<p class="subtitle">INVEST SMART. BUILD WEALTH. GROW TOGETHER.</p>
+
+<div class="card">
+<h2>Create Your Account</h2>
+<p class="desc">Join VIMATE and explore investment opportunities.</p>
+{% if message %}
+<div style="margin:0 0 18px;padding:12px 14px;border-radius:9px;background:rgba(255,75,95,.13);border:1px solid rgba(255,100,120,.45);color:#ffd5dc;font-size:13px;line-height:1.5">{{ message }}</div>
+{% endif %}
+
+<form method="POST" action="/register">
+
+<div class="field">
+<label>FULL NAME</label>
+<input type="text" name="fullname" placeholder="Enter your full name" required>
+</div>
+
+<div class="field">
+<label>EMAIL ADDRESS</label>
+<input type="email" name="email" placeholder="Enter your email address" required>
+</div>
+
+<div class="field">
+<label>PHONE NUMBER</label>
+<input type="tel" name="phone" placeholder="Enter your phone number" required>
+</div>
+
+<div class="field">
+<label>🎁 REFERRAL CODE (OPTIONAL)</label>
+<input type="text" name="referral_code"
+value="{{ referral_code|default('') }}"
+placeholder="Enter referral code if you have one">
+</div>
+
+<div class="field">
+<label>PASSWORD</label>
+<input type="password" name="password" placeholder="Create a strong password" minlength="8" required>
+</div>
+
+<div class="field">
+<label>CONFIRM PASSWORD</label>
+<input type="password" name="confirm_password" placeholder="Confirm your password" minlength="8" required>
+</div>
+
+<p class="terms">
+By creating an account, you agree to our
+<a href="#">Terms of Service</a> and
+<a href="#">Privacy Policy</a>.
+</p>
+
+<button type="submit">CREATE MY ACCOUNT →</button>
+</form>
+
+<div class="bottom">
+Already have an account? <a href="/login">Sign In</a>
+</div>
+</div>
+
+<div class="back"><a href="/">← Back to VIMATE homepage</a></div>
+</div>
+</body>
+</html>

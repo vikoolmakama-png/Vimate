@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIMATE | Premium Investment Platform</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--blue:#168cff;
+--cyan:#35d5ff;
+--gold:#e7c77b;
+--dark:#030817;
+--card:#0a1730;
+--white:#ffffff;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--dark);
+color:white;
+overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+
+.glow{
+position:absolute;
+width:400px;
+height:400px;
+background:#087bff;
+filter:blur(180px);
+opacity:.18;
+border-radius:50%;
+pointer-events:none;
+}
+
+header{
+height:85px;
+padding:0 8%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:rgba(3,8,23,.88);
+backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(50,140,255,.15);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:29px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+.logo span{
+color:var(--cyan);
+text-shadow:0 0 20px #168cff;
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:32px;
+font-size:13px;
+font-weight:600;
+color:#b8c7df;
+}
+
+nav a:hover{color:var(--cyan)}
+
+.nav-btn{
+padding:13px 23px;
+border-radius:30px;
+background:linear-gradient(100deg,#087cff,#16c7ff);
+color:white;
+box-shadow:0 0 20px rgba(0,140,255,.3);
+}
+
+.hero{
+position:relative;
+min-height:690px;
+padding:120px 8% 100px;
+display:grid;
+grid-template-columns:1.2fr .8fr;
+align-items:center;
+gap:40px;
+overflow:hidden;
+}
+
+.hero-content{position:relative;z-index:2}
+
+.tag{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:11px 18px;
+border:1px solid rgba(53,213,255,.3);
+background:rgba(20,130,255,.08);
+border-radius:30px;
+color:var(--cyan);
+font-size:11px;
+font-weight:700;
+letter-spacing:2px;
+margin-bottom:30px;
+}
+
+.dot{
+width:7px;
+height:7px;
+background:#26e6ad;
+border-radius:50%;
+box-shadow:0 0 12px #26e6ad;
+}
+
+.hero h1{
+font-size:clamp(48px,6vw,78px);
+font-weight:900;
+line-height:1.08;
+letter-spacing:-3px;
+}
+
+.hero h1 span{
+background:linear-gradient(100deg,#168cff,#4be0ff,#e7c77b);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{
+font-size:15px;
+line-height:2;
+color:#9eb2d1;
+max-width:550px;
+margin:27px 0 35px;
+}
+
+.buttons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.primary{
+padding:17px 30px;
+border-radius:9px;
+background:linear-gradient(100deg,#087cff,#20bfff);
+font-weight:800;
+font-size:13px;
+box-shadow:0 0 30px rgba(0,140,255,.3);
+transition:.3s;
+}
+
+.primary:hover{
+transform:translateY(-4px);
+box-shadow:0 0 40px rgba(0,140,255,.6);
+}
+
+.secondary{
+padding:17px 30px;
+border:1px solid #28456c;
+border-radius:9px;
+font-size:13px;
+font-weight:700;
+color:#d3e5ff;
+}
+
+.hero-visual{
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:400px;
+}
+
+.orbit{
+width:330px;
+height:330px;
+border:1px solid rgba(35,160,255,.25);
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 0 70px rgba(0,110,255,.12),inset 0 0 60px rgba(0,110,255,.08);
+position:relative;
+}
+
+.orbit:before{
+content:"";
+position:absolute;
+inset:35px;
+border:1px solid rgba(53,213,255,.18);
+border-radius:50%;
+}
+
+.orbit:after{
+content:"";
+position:absolute;
+inset:75px;
+border:1px solid rgba(53,213,255,.2);
+border-radius:50%;
+}
+
+.center-logo{
+width:145px;
+height:145px;
+border-radius:35px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:45px;
+font-weight:900;
+background:linear-gradient(145deg,#102c55,#07152d);
+border:1px solid #188fff;
+box-shadow:0 0 60px rgba(0,140,255,.45);
+z-index:2;
+}
+
+.float-card{
+position:absolute;
+background:rgba(12,30,59,.94);
+border:1px solid rgba(49,157,255,.3);
+padding:17px 20px;
+border-radius:12px;
+box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+
+.float-card strong{
+display:block;
+color:var(--cyan);
+font-size:13px;
+margin-bottom:5px;
+}
+
+.float-card small{
+color:#9db3d0;
+font-size:10px;
+}
+
+.card-one{top:45px;right:0}
+.card-two{bottom:40px;left:0}
+
+.section{
+padding:95px 8%;
+}
+
+.section-heading{
+text-align:center;
+max-width:650px;
+margin:0 auto 50px;
+}
+
+.section-heading small{
+color:var(--cyan);
+font-weight:800;
+letter-spacing:3px;
+font-size:11px;
+}
+
+.section-heading h2{
+font-size:clamp(29px,4vw,43px);
+margin:18px 0;
+font-weight:900;
+}
+
+.section-heading p{
+color:#94a8c7;
+font-size:14px;
+line-height:1.9;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
+}
+
+.feature{
+padding:35px 28px;
+background:linear-gradient(145deg,#0c1c38,#071126);
+border:1px solid rgba(45,139,255,.19);
+border-radius:15px;
+transition:.3s;
+}
+
+.feature:hover{
+transform:translateY(-7px);
+border-color:#168cff;
+box-shadow:0 15px 40px rgba(0,100,255,.12);
+}
+
+.icon{
+width:53px;
+height:53px;
+border-radius:13px;
+background:rgba(0,135,255,.12);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+margin-bottom:24px;
+}
+
+.feature h3{
+font-size:17px;
+margin-bottom:13px;
+}
+
+.feature p{
+font-size:13px;
+line-height:1.9;
+color:#91a6c5;
+}
+
+.invest-section{
+background:linear-gradient(180deg,#030817,#07152d,#030817);
+}
+
+.invest-card{
+max-width:850px;
+margin:auto;
+padding:55px 35px;
+border-radius:20px;
+border:1px solid rgba(45,151,255,.3);
+background:linear-gradient(130deg,#0c2244,#081329);
+text-align:center;
+box-shadow:0 0 60px rgba(0,105,255,.1);
+}
+
+.invest-card h2{
+font-size:30px;
+margin-bottom:18px;
+}
+
+.invest-card p{
+color:#9db1ce;
+font-size:14px;
+line-height:1.9;
+max-width:600px;
+margin:0 auto 30px;
+}
+
+.steps{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.step{
+text-align:center;
+padding:25px 15px;
+}
+
+.number{
+font-size:32px;
+font-weight:900;
+color:var(--cyan);
+margin-bottom:18px;
+}
+
+.step h3{
+font-size:16px;
+margin-bottom:12px;
+}
+
+.step p{
+font-size:12px;
+line-height:1.8;
+color:#94a8c7;
+}
+
+footer{
+padding:55px 8% 25px;
+border-top:1px solid rgba(45,139,255,.15);
+background:#020613;
+}
+
+.footer-top{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:30px;
+margin-bottom:40px;
+}
+
+.footer-brand p{
+color:#8195b3;
+font-size:12px;
+line-height:1.9;
+max-width:300px;
+margin-top:15px;
+}
+
+.footer-links{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+font-size:12px;
+color:#9eb2d1;
+}
+
+.footer-bottom{
+padding-top:22px;
+border-top:1px solid #14233e;
+font-size:11px;
+color:#7587a3;
+line-height:1.9;
+}
+
+@media(max-width:850px){
+header{padding:0 5%}
+nav{gap:13px;font-size:11px}
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+padding:90px 6%;
+}
+.hero p{margin-left:auto;margin-right:auto}
+.buttons{justify-content:center}
+.hero-visual{min-height:350px}
+.features{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:550px){
+header{height:72px}
+.logo{font-size:24px}
+nav a:not(.nav-btn){display:none}
+.hero h1{letter-spacing:-2px}
+.hero-visual{transform:scale(.85);margin:-15px 0}
+.section{padding:70px 6%}
+.features,.steps{grid-template-columns:1fr}
+.invest-card{padding:40px 22px}
+.footer-links{gap:17px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow" style="top:100px;left:-150px"></div>
+
+<header>
+<a href="/" class="logo">V<span>IMATE</span></a>
+
+<nav>
+<a href="/">Home</a>
+<a href="#about">About</a>
+<a href="#opportunities">Opportunities</a>
+<a href="/login">Login</a>
+<a href="/register" class="nav-btn">Get Started →</a>
+</nav>
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="tag">
+<span class="dot"></span>
+A NEW STANDARD IN FINANCIAL GROWTH
+</div>
+
+<h1>
+BUILD YOUR<br>
+FUTURE WITH<br>
+<span>VIMATE.</span>
+</h1>
+
+<p>
+Discover a more transparent approach to investment.
+Explore opportunities, monitor your portfolio and make
+informed financial decisions with VIMATE.
+</p>
+
+<div class="buttons">
+<a href="/register" class="primary">CREATE YOUR ACCOUNT →</a>
+<a href="#about" class="secondary">DISCOVER VIMATE</a>
+</div>
+
+</div>
+
+<div class="hero-visual">
+<div class="orbit">
+<div class="center-logo">V.</div>
+</div>
+
+<div class="float-card card-one">
+<strong>✦ PREMIUM EXPERIENCE</strong>
+<small>Designed around your financial goals</small>
+</div>
+
+<div class="float-card card-two">
+<strong>◈ TRANSPARENT INVESTING</strong>
+<small>Clear information. Informed decisions.</small>
+</div>
+</div>
+
+</section>
+
+<section class="section" id="about">
+
+<div class="section-heading">
+<small>THE VIMATE ADVANTAGE</small>
+<h2>A Smarter Way To Approach Investing.</h2>
+<p>
+We believe financial opportunities should come with
+transparency, clear information and responsible management.
+</p>
+</div>
+
+<div class="features">
+
+<div class="feature">
+<div class="icon">🔐</div>
+<h3>Security First</h3>
+<p>Account protection, secure authentication and responsible handling of client information.</p>
+</div>
+
+<div class="feature">
+<div class="icon">📊</div>
+<h3>Full Transparency</h3>
+<p>Understand investment opportunities, associated costs, risks and performance reporting.</p>
+</div>
+
+<div class="feature">
+<div class="icon">💎</div>
+<h3>Premium Experience</h3>
+<p>A modern financial platform with a clean and intuitive account experience.</p>
+</div>
+
+<div class="feature">
+<div class="icon">💳</div>
+<h3>Account Management</h3>
+<p>Access your account information and monitor recorded financial transactions.</p>
+</div>
+
+<div class="feature">
+<div class="icon">📈</div>
+<h3>Portfolio Monitoring</h3>
+<p>Keep track of your documented investments and their reported performance.</p>
+</div>
+
+<div class="feature">
+<div class="icon">🤝</div>
+<h3>Customer Support</h3>
+<p>Get assistance with your account and important platform information.</p>
+</div>
+
+</div>
+</section>
+
+<section class="section invest-section" id="opportunities">
+
+<div class="invest-card">
+<div class="tag">YOUR FINANCIAL JOURNEY</div>
+<h2>Explore Investment Opportunities.</h2>
+<p>
+Learn about available investment products, their underlying
+assets, potential returns, associated fees and risks before
+making an investment decision.
+</p>
+<a href="/register" class="primary">JOIN VIMATE →</a>
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="section-heading">
+<small>GETTING STARTED</small>
+<h2>Your Journey Starts Here.</h2>
+<p>A simple introduction to getting started with VIMATE.</p>
+</div>
+
+<div class="steps">
+
+<div class="step">
+<div class="number">01</div>
+<h3>Create Your Account</h3>
+<p>Register and set up your personal account securely.</p>
+</div>
+
+<div class="step">
+<div class="number">02</div>
+<h3>Explore Opportunities</h3>
+<p>Review available investment information and risks.</p>
+</div>
+
+<div class="step">
+<div class="number">03</div>
+<h3>Make Informed Decisions</h3>
+<p>Proceed only when you understand the investment and its terms.</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+
+<div class="footer-top">
+
+<div class="footer-brand">
+<div class="logo">V<span>IMATE</span></div>
+<p>Invest Smart. Build Wealth. Grow Together.<br>
+A modern approach to transparent investment opportunities.</p>
+</div>
+
+<div class="footer-links">
+<a href="/">Home</a>
+<a href="#about">About Us</a>
+<a href="#opportunities">Opportunities</a>
+<a href="/login">Login</a>
+<a href="/register">Register</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 VIMATE. All rights reserved.<br><br>
+Investment involves risk, including possible loss of capital.
+Past performance does not guarantee future results.
+Investment products and services are subject to applicable
+regulatory requirements and authorization.
+</div>
+
+</footer>
+
+</body>
+</html>

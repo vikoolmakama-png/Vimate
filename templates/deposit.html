@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deposit Funds | VIMATE</title>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+    --blue:#398cff;
+    --purple:#795cff;
+    --bg:#050d1d;
+    --card:#101d35;
+    --muted:#9aacc8;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    padding:25px 15px 45px;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    background:
+        radial-gradient(circle at 10% 5%,#173c78 0,transparent 35%),
+        radial-gradient(circle at 95% 85%,#38216c 0,transparent 35%),
+        linear-gradient(145deg,#050d1d,#09162b 55%,#080d20);
+}
+
+.wrap{
+    max-width:490px;
+    margin:22px auto;
+}
+
+.back{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:#a9caff;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:17px;
+    padding:10px 14px;
+    background:#142747;
+    border:1px solid #28466f;
+    border-radius:12px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+    padding:27px 23px;
+    background:linear-gradient(145deg,#142541,#0d1930);
+    border:1px solid #29466f;
+    border-radius:25px;
+    box-shadow:0 20px 65px #0008,0 0 25px #287dff18;
+}
+
+.card:before{
+    content:"";
+    position:absolute;
+    top:-100px;
+    right:-100px;
+    width:220px;
+    height:220px;
+    background:#397cff;
+    filter:blur(100px);
+    opacity:.18;
+    pointer-events:none;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin-bottom:22px;
+}
+
+.logo{
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    font-size:21px;
+    font-weight:900;
+    background:linear-gradient(135deg,#319aff,#795bff);
+    box-shadow:0 5px 20px #398cff55;
+}
+
+.brand-name{
+    font-size:19px;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+.brand-tag{
+    display:block;
+    color:#8da8cd;
+    font-size:10px;
+    letter-spacing:1.5px;
+    margin-top:3px;
+}
+
+h1{
+    font-size:27px;
+    margin:0 0 9px;
+    letter-spacing:-.5px;
+}
+
+.muted{
+    color:var(--muted);
+    line-height:1.65;
+    font-size:14px;
+}
+
+.steps{
+    display:flex;
+    gap:8px;
+    margin:24px 0;
+}
+
+.dot{
+    height:5px;
+    flex:1;
+    background:#293b59;
+    border-radius:20px;
+}
+
+.dot.active{
+    background:linear-gradient(90deg,#319aff,#8064ff);
+    box-shadow:0 0 12px #398cff80;
+}
+
+h3{
+    font-size:17px;
+    margin:23px 0 12px;
+}
+
+label{
+    display:block;
+    margin:19px 0 9px;
+    color:#cbdaf0;
+    font-size:13px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:1px solid #304b70;
+    border-radius:13px;
+    background:#08152a;
+    color:white;
+    font-size:15px;
+    outline:none;
+    transition:.2s;
+}
+
+input:focus{
+    border-color:#479cff;
+    box-shadow:0 0 0 3px #398cff20;
+}
+
+input::placeholder{
+    color:#7185a3;
+}
+
+button,.btn{
+    display:block;
+    width:100%;
+    border:0;
+    border-radius:13px;
+    padding:16px;
+    margin-top:19px;
+    color:white;
+    font-size:14px;
+    font-weight:900;
+    text-align:center;
+    text-decoration:none;
+    cursor:pointer;
+    background:linear-gradient(105deg,#258fff,#665dff);
+    box-shadow:0 8px 22px #287cff38;
+    transition:.2s;
+}
+
+button:active,.btn:active{
+    transform:scale(.98);
+}
+
+button:hover,.btn:hover{
+    filter:brightness(1.12);
+}
+
+.amount-box{
+    padding:19px;
+    margin:17px 0;
+    border:1px solid #3568a6;
+    border-radius:17px;
+    background:linear-gradient(120deg,#123c70,#25265c);
+    box-shadow:inset 0 0 25px #398cff12;
+}
+
+.amount-label{
+    color:#b4c9e9;
+    font-size:12px;
+    margin-bottom:9px;
+}
+
+.amount{
+    font-size:30px;
+    font-weight:900;
+    letter-spacing:-1px;
+    color:#fff;
+}
+
+.amount-caption{
+    color:#9db9e4;
+    font-size:11px;
+    margin-top:7px;
+}
+
+.bank-card{
+    padding:20px;
+    margin:17px 0;
+    border-radius:18px;
+    border:1px solid #34517c;
+    background:linear-gradient(145deg,#172e50,#101e38);
+}
+
+.bank-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.bank-title{
+    font-size:14px;
+    font-weight:bold;
+}
+
+.bank-badge{
+    padding:7px 10px;
+    border-radius:20px;
+    color:#a9d5ff;
+    background:#24528a55;
+    border:1px solid #477ab4;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.bank-row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin:13px 0;
+    color:#a9bad4;
+    font-size:13px;
+}
+
+.bank-row strong{
+    color:#fff;
+    text-align:right;
+}
+
+.account-label{
+    margin-top:19px;
+    color:#a9bad4;
+    font-size:12px;
+}
+
+.account-number{
+    margin-top:8px;
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:2px;
+    color:#fff;
+}
+
+.copy{
+    width:100%;
+    margin-top:14px;
+    padding:12px;
+    border:1px solid #4776b3;
+    border-radius:11px;
+    background:#1d3d68;
+    box-shadow:none;
+    font-size:13px;
+}
+
+.copy.copied{
+    background:#126044;
+    border-color:#36c58d;
+}
+
+.pay-button{
+    background:linear-gradient(105deg,#168dff,#7254ff);
+    box-shadow:0 8px 28px #398cff45;
+    letter-spacing:.3px;
+}
+
+.notice{
+    display:flex;
+    gap:11px;
+    padding:15px;
+    margin-top:18px;
+    border-radius:13px;
+    border:1px solid #315b83;
+    background:#142d4b;
+    color:#b8cce7;
+    font-size:12px;
+    line-height:1.7;
+}
+
+.notice-icon{
+    font-size:19px;
+}
+
+.error{
+    padding:13px;
+    background:#51212b;
+    color:#ffd9df;
+    border:1px solid #9e4655;
+    border-radius:12px;
+    margin:14px 0;
+    font-size:13px;
+}
+
+.success{
+    color:#7cf0b4;
+    font-size:21px;
+}
+
+.success-icon{
+    width:65px;
+    height:65px;
+    display:grid;
+    place-items:center;
+    margin:15px 0;
+    border-radius:50%;
+    background:#124d3c;
+    border:1px solid #32c58c;
+    color:#7cf0b4;
+    font-size:30px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#7186a6;
+    font-size:11px;
+}
+
+@media(max-width:380px){
+    .card{padding:22px 17px}
+    .amount{font-size:26px}
+    .account-number{font-size:23px}
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<a class="back" href="/dashboard">← Back to dashboard</a>
+
+<section class="card">
+
+<div class="brand">
+    <div class="logo">V</div>
+    <div>
+        <div class="brand-name">VIMATE</div>
+        <span class="brand-tag">SMART DIGITAL FINANCE</span>
+    </div>
+</div>
+
+<h1>Deposit Funds</h1>
+<p class="muted">Fund your VIMATE account securely using the bank transfer details below.</p>
+
+<div class="steps">
+    <span class="dot {{ 'active' if step >= 1 }}"></span>
+    <span class="dot {{ 'active' if step >= 2 }}"></span>
+    <span class="dot {{ 'active' if step >= 3 }}"></span>
+</div>
+
+{% if message %}
+<div class="error">⚠ {{ message }}</div>
+{% endif %}
+
+{% if step == 1 %}
+
+<h3>💳 Step 1 of 3 — Enter amount</h3>
+
+<div class="amount-box">
+    <div class="amount-label">MINIMUM DEPOSIT</div>
+    <div class="amount">₦{{ "{:,.2f}".format(minimum) }}</div>
+    <div class="amount-caption">Choose how much you want to deposit.</div>
+</div>
+
+<form method="post">
+    <input type="hidden" name="step" value="amount">
+
+    <label>Amount to deposit (₦)</label>
+    <input type="number" name="amount"
+           min="{{ minimum }}" step="0.01"
+           placeholder="Enter deposit amount" required>
+
+    <button type="submit">CONTINUE TO PAYMENT →</button>
+</form>
+
+{% elif step == 2 %}
+
+<h3>💸 Step 2 of 3 — Make payment</h3>
+<p class="muted">Transfer the exact amount below. After payment, enter the sender's name used for the transfer.</p>
+
+<div class="amount-box">
+    <div class="amount-label">YOUR DEPOSIT AMOUNT</div>
+    <div class="amount">₦{{ "{:,.2f}".format(amount) }}</div>
+    <div class="amount-caption">Please transfer this exact amount.</div>
+</div>
+
+<div class="bank-card">
+
+    <div class="bank-top">
+        <div class="bank-title">🏦 Bank transfer details</div>
+        <span class="bank-badge">BANK TRANSFER</span>
+    </div>
+
+    <div class="bank-row">
+        <span>Bank</span>
+        <strong>Moniepoint</strong>
+    </div>
+
+    <div class="bank-row">
+        <span>Account name</span>
+        <strong>Blessing</strong>
+    </div>
+
+    <div class="account-label">ACCOUNT NUMBER</div>
+    <div class="account-number" id="acct">7061245873</div>
+
+    <button class="copy" id="copyBtn" type="button" onclick="copyAccount()">
+        📋 COPY ACCOUNT NUMBER
+    </button>
+
+</div>
+
+<form method="post">
+    <input type="hidden" name="step" value="confirm">
+
+    <label>Sender name (name used for the transfer)</label>
+    <input type="text" name="sender_name"
+           maxlength="120"
+           placeholder="Enter sender's name" required>
+
+    <button class="pay-button" type="submit">
+        ✓ I HAVE PAID — SUBMIT FOR REVIEW
+    </button>
+</form>
+
+<div class="notice">
+    <span class="notice-icon">🔒</span>
+    <span>Your wallet will not be credited until an administrator verifies the transfer. Please ensure your payment details are correct.</span>
+</div>
+
+{% else %}
+
+<div class="success-icon">✓</div>
+
+<h3 class="success">Deposit request submitted!</h3>
+
+<p class="muted">
+    Your request <b>#{{ request_id }}</b> for
+    <b>₦{{ "{:,.2f}".format(amount) }}</b>
+    has been successfully recorded as <b>PENDING</b>.
+</p>
+
+<div class="notice">
+    <span class="notice-icon">🛡️</span>
+    <span>An administrator must verify the actual bank transfer before any wallet balance is credited.</span>
+</div>
+
+<a class="btn" href="/dashboard">← RETURN TO DASHBOARD</a>
+
+{% endif %}
+
+</section>
+
+<div class="footer">
+    VIMATE • Secure deposit verification
+</div>
+
+</main>
+
+<script>
+function copyAccount(){
+    const number = "7061245873";
+    const btn = document.getElementById("copyBtn");
+
+    function copied(){
+        btn.textContent = "✓ ACCOUNT NUMBER COPIED";
+        btn.classList.add("copied");
+        setTimeout(()=>{
+            btn.textContent = "📋 COPY ACCOUNT NUMBER";
+            btn.classList.remove("copied");
+        },2200);
+    }
+
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(number).then(copied).catch(fallbackCopy);
+    }else{
+        fallbackCopy();
+    }
+
+    function fallbackCopy(){
+        const field = document.createElement("textarea");
+        field.value = number;
+        document.body.appendChild(field);
+        field.select();
+
+        try{
+            document.execCommand("copy");
+            copied();
+        }catch(e){
+            btn.textContent = number;
+        }
+
+        field.remove();
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIMATE | Login</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;display:flex;align-items:center;
+justify-content:center;padding:20px;font-family:Arial;
+color:white;background:radial-gradient(circle,#10417b,#030817 75%);
+}
+.card{
+width:100%;max-width:420px;padding:35px 28px;
+background:#091a35;border:1px solid #168cff;
+border-radius:18px;box-shadow:0 0 35px #073d78;
+}
+.logo{text-align:center;font-size:34px;font-weight:900;
+letter-spacing:3px;margin-bottom:30px}
+.logo span{color:#36bdff}
+h2{text-align:center}
+p{text-align:center;color:#9db5d5;font-size:13px;margin-bottom:30px}
+label{font-size:12px;display:block;margin:18px 0 9px}
+input{
+width:100%;padding:15px;border-radius:8px;
+border:1px solid #24466f;background:#061329;color:white;
+outline:none;
+}
+button{
+width:100%;padding:16px;margin-top:25px;
+border:0;border-radius:8px;background:linear-gradient(90deg,#087cff,#28caff);
+color:white;font-weight:bold;font-size:14px;
+}
+a{color:#35bdff;text-decoration:none}
+.bottom{text-align:center;margin-top:25px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">V<span>IMATE</span></div>
+<h2>Welcome Back</h2>
+<p>Sign in to access your VIMATE account.</p>
+{% if message %}
+<div style="background:#481c2b;color:#ffb5c2;padding:12px;border-radius:8px;margin-bottom:15px;text-align:center;font-size:13px;">
+{{ message }}
+</div>
+{% endif %}
+<form method="POST" action="/login">
+<label>EMAIL ADDRESS</label>
+<input type="email" name="email" placeholder="Your email address" required>
+<label>PASSWORD</label>
+<input type="password" name="password" placeholder="Your password" required>
+<button type="submit">SIGN IN →</button>
+</form>
+<div class="bottom">New to VIMATE? <a href="/register">Create Account</a></div>
+<div class="bottom"><a href="/">← Back Home</a></div>
+</div>
+</body>
+</html>

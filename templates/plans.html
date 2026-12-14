@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIMATE | Investment Plans</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:radial-gradient(ellipse at top,#123c70,#071426 60%,#050d19);color:white;padding-bottom:35px}
+header{padding:18px 5%;background:#09182c;border-bottom:1px solid #234568;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px;color:#50c5ff}
+.logo span{color:#eac477}
+.back{color:#9ddcff;text-decoration:none;font-size:13px}
+.container{max-width:1100px;margin:30px auto;padding:0 17px}
+.heading{text-align:center;margin-bottom:25px}
+.heading h1{font-size:28px;margin:12px 0}
+.heading p{font-size:13px;color:#9bb3d0}
+.tag{color:#54c4ff;font-size:11px;letter-spacing:3px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.plan{background:linear-gradient(145deg,#122e4d,#0b1b30);border:1px solid #285078;border-radius:15px;padding:19px;position:relative;overflow:hidden}
+.plan:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#078bff,#eac477,#078bff)}
+.plan-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.plan-name{font-size:18px;font-weight:bold;color:#fff}
+.vip{font-size:10px;color:#f1d18b;background:#342d20;padding:6px 9px;border-radius:20px}
+.price{font-size:25px;font-weight:900;color:#fff;margin-bottom:15px}
+.price small{font-size:11px;color:#9bb3d0;font-weight:normal}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.detail{background:#ffffff08;border:1px solid #ffffff10;border-radius:9px;padding:11px 9px}
+.detail span{display:block;font-size:10px;color:#91a9c7;margin-bottom:7px}
+.detail strong{font-size:13px;color:#e8f4ff}
+.daily strong{color:#5bd0ff}
+.total strong{color:#f0cf81}
+.activate{width:100%;border:0;margin-top:17px;padding:12px;border-radius:9px;background:linear-gradient(100deg,#0879d1,#37bdff);color:white;font-weight:bold;font-size:13px;cursor:pointer}
+.activate:active{transform:scale(.98)}
+.info{margin-top:25px;padding:16px;background:#102943;border:1px solid #315778;border-radius:12px;color:#a9c6e3;font-size:12px;line-height:1.8}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.heading h1{font-size:23px}.plan{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">VIM<span>ATE</span></div>
+ <a href="/dashboard" class="back">← Dashboard</a>
+</header>
+
+<main class="container">
+ <section class="heading">
+  <div class="tag">INVESTMENT OPPORTUNITIES</div>
+  <h1>VIMATE Earning Plans</h1>
+  <p>Explore the available VIP plan catalogue.</p>
+ </section>
+
+ <section class="grid">
+ {% for p in plans %}
+ <article class="plan">
+  <div class="plan-head">
+   <div class="plan-name">{{ p.name }}</div>
+   <span class="vip">✦ VIP PLAN</span>
+  </div>
+  <div class="price">₦{{ "{:,.0f}".format(p.price) }} <small>Plan price</small></div>
+  <div class="details">
+   <div class="detail daily">
+    <span>DAILY ADVERTISED RETURN</span>
+    <strong>₦{{ "{:,.2f}".format(p.daily) }}</strong>
+   </div>
+   <div class="detail total">
+    <span>ADVERTISED TOTAL</span>
+    <strong>₦{{ "{:,.0f}".format(p.total) }}</strong>
+   </div>
+   <div class="detail">
+    <span>DURATION</span>
+    <strong>{{ p.days }} Days</strong>
+   </div>
+   <div class="detail">
+    <span>PURCHASE LIMIT</span>
+    <strong>{{ p.limit }}</strong>
+   </div>
+  </div>
+  <form method="POST" action="/activate-plan">
+   <input type="hidden" name="plan" value="{{ p.name }}">
+   <button class="activate" type="submit">
+    ACTIVATE PLAN →
+   </button>
+  </form>
+ </article>
+ {% endfor %}
+ </section>
+
+ <div class="info">
+  <strong>Important investment information</strong><br>
+  The daily and total figures above reproduce the advertised figures supplied for this catalogue. They are not guaranteed earnings or a promise of profit. Plan activation and real-money payments are not enabled. Returns, risks, funding and applicable regulatory authorization must be independently verified before accepting investments.
+ </div>
+</main>
+</body>
+</html>
