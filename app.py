@@ -302,6 +302,7 @@ def ensure_investment_schema():
             investment_id INTEGER
         )
         """,
+        "ALTER TABLE public.users ADD COLUMN IF NOT EXISTS balance BIGINT NOT NULL DEFAULT 0",
         "ALTER TABLE public.users ADD COLUMN IF NOT EXISTS withdrawal_balance NUMERIC(14,2) NOT NULL DEFAULT 0",
         "ALTER TABLE public.investments ADD COLUMN IF NOT EXISTS daily_return NUMERIC(12,2) NOT NULL DEFAULT 0",
         "ALTER TABLE public.investments ADD COLUMN IF NOT EXISTS total_return NUMERIC(14,2) NOT NULL DEFAULT 0",
