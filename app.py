@@ -422,12 +422,13 @@ def activate_plan():
         current_balance = Decimal(str(member["balance"] or 0))
         if current_balance < Decimal(price):
             db.session.rollback()
-            return (
-                f"Insufficient deposit balance. {plan_name} costs "
-                f"₦{price:,.2f}. Your balance is ₦{current_balance:,.2f}. "
-                f"<a href='/plans'>Back to plans</a>",
-                400
-            )
+            return render_template(
+                "insufficient_balance.html",
+                plan_name=plan_name,
+                price=price,
+                current_balance=current_balance,
+                shortfall=Decimal(price) - current_balance
+            ), 400
 
         purchased = db.session.execute(
             text("""
