@@ -263,6 +263,18 @@ PLAN_CATALOGUE = {
 def ensure_investment_schema():
     """Add investment accounting fields without deleting existing records."""
     statements = [
+        """
+        CREATE TABLE IF NOT EXISTS public.referral_commissions (
+            id BIGSERIAL PRIMARY KEY,
+            referred_user_id BIGINT NOT NULL,
+            referrer_id BIGINT NOT NULL,
+            plan_name TEXT NOT NULL,
+            activation_fee BIGINT NOT NULL,
+            commission_amount BIGINT NOT NULL,
+            created_at TIMESTAMP DEFAULT NOW(),
+            investment_id INTEGER
+        )
+        """,
         "ALTER TABLE users ADD COLUMN IF NOT EXISTS withdrawal_balance NUMERIC(14,2) NOT NULL DEFAULT 0",
         "ALTER TABLE public.referral_commissions ADD COLUMN IF NOT EXISTS investment_id INTEGER",
         "ALTER TABLE public.referral_commissions DROP CONSTRAINT IF EXISTS referral_commissions_referred_user_id_key",
