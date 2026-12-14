@@ -261,8 +261,35 @@ PLAN_CATALOGUE = {
 
 
 def ensure_investment_schema():
-    """Add investment accounting fields without deleting existing records."""
+    """Create missing investment tables and safely add accounting fields."""
     statements = [
+        """
+        CREATE TABLE IF NOT EXISTS public.investments (
+            id SERIAL PRIMARY KEY,
+            user_id INTEGER REFERENCES public.users(id),
+            plan TEXT NOT NULL,
+            amount NUMERIC(14,2) NOT NULL,
+            status TEXT DEFAULT 'ACTIVE',
+            created_at TIMESTAMP DEFAULT NOW(),
+            daily_return NUMERIC(12,2) NOT NULL DEFAULT 0,
+            total_return NUMERIC(14,2) NOT NULL DEFAULT 0,
+            duration_days INTEGER NOT NULL DEFAULT 0,
+            claimed_total NUMERIC(14,2) NOT NULL DEFAULT 0,
+            last_claim_date DATE,
+            last_claim_at TIMESTAMP
+        )
+        """,
+        """
+        CREATE TABLE IF NOT EXISTS public.reward_claim (
+            id SERIAL PRIMARY KEY,
+            user_id INTEGER NOT NULL REFERENCES public.users(id),
+            investment_id INTEGER NOT NULL REFERENCES public.investments(id),
+            amount NUMERIC(12,2) NOT NULL,
+            status VARCHAR(20) NOT NULL,
+            created_at TIMESTAMP DEFAULT NOW(),
+            claim_date DATE
+        )
+        """,
         """
         CREATE TABLE IF NOT EXISTS public.referral_commissions (
             id BIGSERIAL PRIMARY KEY,
@@ -275,27 +302,31 @@ def ensure_investment_schema():
             investment_id INTEGER
         )
         """,
-        "ALTER TABLE users ADD COLUMN IF NOT EXISTS withdrawal_balance NUMERIC(14,2) NOT NULL DEFAULT 0",
+        "ALTER TABLE public.users ADD COLUMN IF NOT EXISTS withdrawal_balance NUMERIC(14,2) NOT NULL DEFAULT 0",
+        "ALTER TABLE public.investments ADD COLUMN IF NOT EXISTS daily_return NUMERIC(12,2) NOT NULL DEFAULT 0",
+        "ALTER TABLE public.investments ADD COLUMN IF NOT EXISTS total_return NUMERIC(14,2) NOT NULL DEFAULT 0",
+        "ALTER TABLE public.investments ADD COLUMN IF NOT EXISTS duration_days INTEGER NOT NULL DEFAULT 0",
+        "ALTER TABLE public.investments ADD COLUMN IF NOT EXISTS claimed_total NUMERIC(14,2) NOT NULL DEFAULT 0",
+        "ALTER TABLE public.investments ADD COLUMN IF NOT EXISTS last_claim_date DATE",
+        "ALTER TABLE public.investments ADD COLUMN IF NOT EXISTS last_claim_at TIMESTAMP",
+        "ALTER TABLE public.reward_claim ADD COLUMN IF NOT EXISTS claim_date DATE",
         "ALTER TABLE public.referral_commissions ADD COLUMN IF NOT EXISTS investment_id INTEGER",
         "ALTER TABLE public.referral_commissions DROP CONSTRAINT IF EXISTS referral_commissions_referred_user_id_key",
         """CREATE UNIQUE INDEX IF NOT EXISTS referral_commissions_one_per_investment
            ON public.referral_commissions (investment_id)
            WHERE investment_id IS NOT NULL""",
-        "ALTER TABLE investments ADD COLUMN IF NOT EXISTS daily_return NUMERIC(12,2) NOT NULL DEFAULT 0",
-        "ALTER TABLE investments ADD COLUMN IF NOT EXISTS total_return NUMERIC(14,2) NOT NULL DEFAULT 0",
-        "ALTER TABLE investments ADD COLUMN IF NOT EXISTS duration_days INTEGER NOT NULL DEFAULT 0",
-        "ALTER TABLE investments ADD COLUMN IF NOT EXISTS claimed_total NUMERIC(14,2) NOT NULL DEFAULT 0",
-        "ALTER TABLE investments ADD COLUMN IF NOT EXISTS last_claim_date DATE",
-        "ALTER TABLE investments ADD COLUMN IF NOT EXISTS last_claim_at TIMESTAMP",
-        "ALTER TABLE reward_claim ADD COLUMN IF NOT EXISTS claim_date DATE",
         """CREATE UNIQUE INDEX IF NOT EXISTS reward_claim_one_per_day
-           ON reward_claim (investment_id, claim_date)
+           ON public.reward_claim (investment_id, claim_date)
            WHERE claim_date IS NOT NULL"""
     ]
-    for statement in statements:
-        db.session.execute(text(statement))
-    db.session.commit()
 
+    try:
+        for statement in statements:
+            db.session.execute(text(statement))
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        raise
 
 
 
